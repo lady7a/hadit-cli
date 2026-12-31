@@ -35,7 +35,8 @@ with `#` are skipped, so comments can live in the file.
 | Permissions-Policy | 1 | any non-empty value |
 | Cross-Origin-Opener-Policy | 1 | `same-origin` |
 
-Maximum score is 13.
+The maximum score is the sum of the weights, 13. A missing header and a header
+with a rejected value both count as zero for that rule.
 
 ## Sample output
 
@@ -57,6 +58,9 @@ https://b.test	2/13	low
 | 0 | every URL reached the threshold |
 | 1 | at least one URL scored low or failed to load |
 | 2 | bad arguments or an unreadable list |
+
+A transport error is reported on its own line and always counts as failing,
+regardless of `--min-score`.
 
 ## Tests
 
